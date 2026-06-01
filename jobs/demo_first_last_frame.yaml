@@ -1,0 +1,23 @@
+name: demo-first-last-frame
+video_encrypt: false
+wait: false
+download: true
+poll_interval: 10
+max_wait_seconds: 180
+output_filename: output.mp4
+request:
+  generate_audio: false
+  ratio: "16:9"
+  resolution: "720p"
+  duration: 5
+  watermark: false
+  return_last_frame: true
+  content:
+    - type: text
+      text: "从清晨摘下苹果到成品果茶举杯的第一人称镜头，画面干净清爽。"
+    - type: image_url
+      role: first_frame
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_image/r2v_tea_pic1.jpg"
+    - type: image_url
+      role: last_frame
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_image/r2v_tea_pic2.jpg"

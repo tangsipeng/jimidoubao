@@ -1,0 +1,4 @@
+Flask>=3.0
+MarkupSafe>=2.1
+PyYAML>=6.0
+maas-seedance-sdk>=1.0.0

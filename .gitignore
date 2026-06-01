@@ -1,0 +1,66 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv*/
+venv/
+env/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime artifacts / test outputs
+outputs/
+tmp/
+uploads/
+logs/
+aicc_log/
+jsc_log/
+*.log
+
+# Generated media and large binaries
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.bmp
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# Downloaded vendor SDK archives
+/downloads/
+/helper.txt
+*.zip
+*.whl
+
+# OS / editor
+.DS_Store
+__MACOSX/
+.claude/
+.vscode/
+.idea/
+
+# Personal/local experiment task specs that reference private local media or temp URLs
+README_SEEDANCE.md
+jobs/image_breeze_lantern.yaml
+jobs/tiktok_clothes_swap*.yaml

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if recent_success %}
+<div class="card">
+  <div class="card-header space-between">
+    <div>
+      <h2>最近成功视频</h2>
+      <p class="muted">{{ recent_success.task_id }}</p>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('task_detail', task_id=recent_success.task_id) }}">查看详情</a>
+  </div>
+  <div class="video-panel compact">
+    <video controls src="{{ url_for('files', relative_path=recent_success.output_rel_path) }}"></video>
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2>创建任务</h2>
+      <p class="muted">支持纯文本、多模态参考、首尾帧三种测试模式</p>
+    </div>
+    {% if selected_template %}
+    <div class="badge badge-template">模板：{{ selected_template }}</div>
+    {% endif %}
+  </div>
+
+  <form method="post" action="{{ url_for('create_task') }}" class="form-grid" enctype="multipart/form-data">
+    <div class="field-row two">
+      <label>
+        <span>任务名称</span>
+        <input type="text" name="name" value="{{ form_data.name }}">
+      </label>
+      <label>
+        <span>模式</span>
+        <select name="mode">
+          <option value="text" {% if form_data.mode == 'text' %}selected{% endif %}>纯文本</option>
+          <option value="multimodal" {% if form_data.mode == 'multimodal' %}selected{% endif %}>多模态参考</option>
+          <option value="first_last_frame" {% if form_data.mode == 'first_last_frame' %}selected{% endif %}>首尾帧</option>
+        </select>
+      </label>
+    </div>
+
+    <label>
+      <span>提示词</span>
+      <textarea name="prompt" rows="5">{{ form_data.prompt }}</textarea>
+    </label>
+
+    <div class="field-row four">
+      <label><span>duration</span><input type="number" name="duration" value="{{ form_data.duration }}"></label>
+      <label>
+        <span>ratio</span>
+        <select name="ratio">
+          {% for ratio in allowed_ratios %}
+          <option value="{{ ratio }}" {% if form_data.ratio == ratio %}selected{% endif %}>{{ ratio }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        <span>resolution</span>
+        <select name="resolution">
+          {% for item in allowed_resolutions %}
+          <option value="{{ item }}" {% if form_data.resolution == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label><span>seed</span><input type="number" name="seed" value="{{ form_data.seed }}"></label>
+    </div>
+
+    <div class="field-row four">
+      <label><span>frames</span><input type="number" name="frames" value="{{ form_data.frames }}"></label>
+      <label><span>poll_interval</span><input type="number" name="poll_interval" value="{{ form_data.poll_interval }}"></label>
+      <label><span>max_wait_seconds</span><input type="number" name="max_wait_seconds" value="{{ form_data.max_wait_seconds }}"></label>
+      <label><span>output_filename</span><input type="text" name="output_filename" value="{{ form_data.output_filename }}"></label>
+    </div>
+
+    <div class="field-row three">
+      <label><span>service_tier</span><input type="text" name="service_tier" value="{{ form_data.service_tier }}"></label>
+      <label><span>execution_expires_after</span><input type="number" name="execution_expires_after" value="{{ form_data.execution_expires_after }}"></label>
+      <label><span>callback_url</span><input type="text" name="callback_url" value="{{ form_data.callback_url }}"></label>
+    </div>
+
+    <div class="checkbox-row">
+      <label><input type="checkbox" name="generate_audio" {% if form_data.generate_audio %}checked{% endif %}> 生成音频</label>
+      <label><input type="checkbox" name="watermark" {% if form_data.watermark %}checked{% endif %}> 添加水印</label>
+      <label><input type="checkbox" name="video_encrypt" {% if form_data.video_encrypt %}checked{% endif %}> 加密下载</label>
+      <label><input type="checkbox" name="return_last_frame" {% if form_data.return_last_frame %}checked{% endif %}> 返回尾帧</label>
+    </div>
+
+    <div class="card subtle">
+      <h3>首尾帧模式</h3>
+      <div class="field-row two">
+        <label><span>first_frame</span><input type="text" name="first_frame" value="{{ form_data.first_frame }}"></label>
+        <label><span>last_frame</span><input type="text" name="last_frame" value="{{ form_data.last_frame }}"></label>
+      </div>
+      <div class="field-row two">
+        <label><span>上传 first_frame</span><input type="file" name="first_frame_file" accept="image/*"></label>
+        <label><span>上传 last_frame</span><input type="file" name="last_frame_file" accept="image/*"></label>
+      </div>
+    </div>
+
+    <div class="card subtle">
+      <h3>多模态参考模式</h3>
+      <label><span>reference_images（每行一个）</span><textarea name="reference_images" rows="4">{{ form_data.reference_images }}</textarea></label>
+      <label><span>上传 reference_images（可多选）</span><input type="file" name="reference_image_files" accept="image/*" multiple></label>
+      <label><span>reference_videos（每行一个）</span><textarea name="reference_videos" rows="4">{{ form_data.reference_videos }}</textarea></label>
+      <label><span>reference_audio</span><input type="text" name="reference_audio" value="{{ form_data.reference_audio }}"></label>
+      <label><span>上传 reference_audio</span><input type="file" name="reference_audio_file" accept="audio/*"></label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" name="action" value="create" class="btn btn-secondary">仅创建任务</button>
+      <button type="submit" name="action" value="run" class="btn">创建并等待下载</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

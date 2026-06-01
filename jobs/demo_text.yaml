@@ -1,0 +1,16 @@
+name: demo-text
+video_encrypt: false
+wait: false
+download: true
+poll_interval: 10
+max_wait_seconds: 180
+output_filename: output.mp4
+request:
+  generate_audio: false
+  ratio: "16:9"
+  resolution: "720p"
+  duration: 5
+  watermark: false
+  content:
+    - type: text
+      text: "第一人称视角果茶广告：阳光下将一杯苹果果茶举到镜头前，冰块清脆碰撞，画面清新明亮，适合社交媒体短视频。"

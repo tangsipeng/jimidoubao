@@ -1,0 +1,29 @@
+name: demo-multimodal
+video_encrypt: false
+wait: false
+download: true
+poll_interval: 10
+max_wait_seconds: 240
+output_filename: output.mp4
+request:
+  generate_audio: true
+  ratio: "16:9"
+  resolution: "720p"
+  duration: 11
+  watermark: false
+  return_last_frame: true
+  content:
+    - type: text
+      text: "全程使用视频1的第一视角构图，全程使用音频1作为背景音乐。第一人称视角果茶宣传广告，首帧参考图片1，尾段视觉参考图片2，背景声音统一为女生音色。"
+    - type: image_url
+      role: reference_image
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_image/r2v_tea_pic1.jpg"
+    - type: image_url
+      role: reference_image
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_image/r2v_tea_pic2.jpg"
+    - type: video_url
+      role: reference_video
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_video/r2v_tea_video1.mp4"
+    - type: audio_url
+      role: reference_audio
+      url: "https://ark-project.tos-cn-beijing.volces.com/doc_audio/r2v_tea_audio1.mp3"

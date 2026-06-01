@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="replicate-shell">
+  <aside class="replicate-left">
+    <form method="post" action="{{ url_for('create_task') }}" enctype="multipart/form-data" class="replicate-form">
+      <input type="hidden" name="replicate_mode" value="1">
+      <input type="hidden" name="name" value="{{ form_data.name }}">
+      <input type="hidden" name="mode" value="multimodal">
+      <input type="hidden" name="ratio" value="{{ form_data.ratio }}">
+      <input type="hidden" name="resolution" value="{{ form_data.resolution }}">
+      <input type="hidden" name="duration" value="{{ form_data.duration }}">
+      <input type="hidden" name="poll_interval" value="{{ form_data.poll_interval }}">
+      <input type="hidden" name="max_wait_seconds" value="{{ form_data.max_wait_seconds }}">
+      <input type="hidden" name="output_filename" value="{{ form_data.output_filename }}">
+      <input type="hidden" name="execution_expires_after" value="{{ form_data.execution_expires_after }}">
+      <input type="hidden" name="seed" value="{{ form_data.seed }}">
+      <input type="hidden" name="generate_audio" value="on">
+
+      <section class="replicate-section source-section">
+        <div class="rep-section-title">
+          <span class="rep-icon">⇧</span>
+          <strong>原视频素材</strong>
+          <span class="required-pill">必填</span>
+        </div>
+        <div class="rep-field-label"><span>🔗 视频链接</span><button type="button" class="text-demo">示例</button></div>
+        <div class="link-input-wrap">
+          <input type="text" name="reference_videos" placeholder="粘贴视频链接，支持公网 mp4 / asset:// 素材 ID" value="{{ form_data.reference_videos }}">
+          <button type="button" class="square-btn" title="上传暂不支持本地视频">⇧</button>
+          <button type="button" class="square-btn" title="素材库">▰</button>
+        </div>
+        <p class="hint">当前使用现有多模态能力：视频需填写公网 URL 或 asset:// 素材 ID。</p>
+      </section>
+
+      <section class="replicate-section product-section">
+        <div class="rep-section-title">
+          <span class="rep-icon">◈</span>
+          <strong>你的商品</strong>
+        </div>
+        <p class="section-subtitle">补充商品信息可提升分镜匹配度</p>
+
+        <div class="rep-field-label"><span>🔗 商品链接</span><button type="button" class="text-demo">示例</button></div>
+        <div class="product-link-row">
+          <input type="text" name="product_link" placeholder="粘贴 TikTok Shop 商品链接" value="{{ form_data.product_link }}">
+          <button type="button" class="recognize-btn">识别</button>
+        </div>
+        <p class="hint">粘贴后将写入提示词；也可以手动填写商品信息。</p>
+
+        <div class="collapse-line"><span></span><button type="button">收起 ⌃</button><span></span></div>
+
+        <div class="product-head-row">
+          <strong>商品图片</strong>
+          <button type="button" class="small-dark-btn">⌘ 一键分析商品</button>
+        </div>
+        <div class="upload-grid">
+          <label class="upload-box">
+            <input type="file" name="reference_image_files" accept="image/*" multiple>
+            <span>⇧</span>
+            <em>本地上传</em>
+          </label>
+          <button type="button" class="upload-box"><span>▧</span><em>资产库</em></button>
+        </div>
+        <p class="hint">最多 3 张；会作为 reference_image 传给现有生成接口。</p>
+
+        <label class="rep-label">商品名称
+          <input type="text" name="product_name" placeholder="输入商品名称" value="{{ form_data.product_name }}">
+        </label>
+
+        <div class="two-inputs">
+          <label class="rep-label">目标人群
+            <input type="text" name="target_audience" placeholder="如：25-35 岁女性白领" value="{{ form_data.target_audience }}">
+          </label>
+          <label class="rep-label">目标市场
+            <select name="target_market">
+              <option value="">选择目标国家</option>
+              <option value="美国">美国</option>
+              <option value="英国">英国</option>
+              <option value="加拿大">加拿大</option>
+              <option value="澳大利亚">澳大利亚</option>
+              <option value="东南亚">东南亚</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="rep-label">主要卖点（1个）
+          <select name="primary_selling_point_type">
+            <option>自定义</option>
+          </select>
+          <input type="text" name="primary_selling_point" placeholder="输入主要卖点" value="{{ form_data.primary_selling_point }}">
+        </label>
+
+        <label class="rep-label">次卖点（最多 2 个）
+          <span class="mini-chip">自定义</span>
+          <div class="add-row">
+            <input type="text" name="secondary_selling_point" placeholder="输入自定义次卖点" value="{{ form_data.secondary_selling_point }}">
+            <button type="button" class="recognize-btn">添加</button>
+          </div>
+        </label>
+
+        <label class="rep-label prompt-label">生成提示词
+          <textarea name="prompt" rows="4">{{ form_data.prompt }}</textarea>
+        </label>
+      </section>
+
+      <div class="replicate-submit-bar">
+        <button type="submit" name="action" value="run" class="rep-primary-btn">开始任务</button>
+      </div>
+    </form>
+  </aside>
+
+  <section class="replicate-main">
+    <div class="rep-tabs"><button class="muted-tab">历史</button><button class="active-tab">示例</button></div>
+    <div class="rep-hero">
+      <h1>爆款复刻</h1>
+      <p>基于爆款做复刻改编，快速生成可裂变的爆款视频。</p>
+      <div class="hero-tags"><span>不照搬</span><span>裂变增强</span><span>一键生成视频</span></div>
+    </div>
+
+    <div class="example-videos">
+      <div class="phone-card original-card">
+        <span class="video-label">原视频</span>
+        <div class="rep-demo-video placeholder-video">上传参考视频后在这里预览</div>
+        <div class="social-stack"><span>◉<br><em>14M+</em></span><span>♡<br><em>320K+</em></span><span>▣<br><em>$50K+</em></span></div>
+      </div>
+      <div class="phone-card clone-card">
+        <span class="video-label">复刻视频</span>
+        <div class="rep-demo-video placeholder-video">生成完成后在任务详情中查看输出</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+{% endblock %}

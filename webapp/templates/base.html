@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title or 'Seedance Web App' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1><a href="{{ url_for('dashboard') }}">Seedance Dashboard</a></h1>
+        <p class="subtitle">面向视频生成测试的轻量后台，可继续扩展成正式业务页面</p>
+      </div>
+      <nav class="header-nav">
+        <a href="{{ url_for('dashboard') }}">新建任务</a>
+        <a href="{{ url_for('replicate_page') }}">爆款复刻</a>
+        <a href="{{ url_for('tasks_page') }}">任务列表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <aside class="sidebar card">
+      <section>
+        <h2>环境信息</h2>
+        <ul class="meta-list">
+          <li><strong>Base URL</strong><span>{{ settings_info.base_url }}</span></li>
+          <li><strong>Model</strong><span>{{ settings_info.model }}</span></li>
+          <li><strong>API Key</strong><span>{{ '已配置' if settings_info.api_key_present else '未配置' }}</span></li>
+          <li><strong>输出目录</strong><span>{{ settings_info.outputs_dir }}</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>模板</h2>
+        <ul class="template-list">
+          {% for item in job_templates %}
+          <li><a href="{{ url_for('dashboard', template=item.filename) }}">{{ item.filename }}</a></li>
+          {% else %}
+          <li class="muted">暂无模板</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>任务索引</h2>
+        <div id="task-sidebar-list">
+          {% if tasks is defined %}
+            {% include 'partials/task_list.html' %}
+          {% else %}
+            <p class="muted">暂无任务</p>
+          {% endif %}
+        </div>
+      </section>
+    </aside>
+
+    <section class="main-panel">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header space-between">
+    <div>
+      <h2>任务详情</h2>
+      <p class="muted">{{ task.record.task_id }}</p>
+    </div>
+    <div class="detail-status-wrap">
+      <span id="task-status-badge" class="badge badge-{{ task.status or 'unknown' }}">{{ task.status or 'unknown' }}</span>
+      {% if task.auto_refresh %}
+      <span class="muted small-note">自动刷新中</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="action-row">
+    <form method="post" action="{{ url_for('refresh_task', task_id=task.record.task_id) }}">
+      <button class="btn btn-secondary">刷新状态</button>
+    </form>
+    <form method="post" action="{{ url_for('watch_task', task_id=task.record.task_id) }}">
+      <input type="hidden" name="poll_interval" value="10">
+      <input type="hidden" name="max_wait_seconds" value="180">
+      <button class="btn btn-secondary">继续轮询</button>
+    </form>
+    <form method="post" action="{{ url_for('download_task', task_id=task.record.task_id) }}">
+      <button class="btn btn-secondary">重新下载</button>
+    </form>
+    <form method="post" action="{{ url_for('delete_task', task_id=task.record.task_id) }}" onsubmit="return confirm('确认删除远端任务？');">
+      <button class="btn btn-danger">删除远端任务</button>
+    </form>
+  </div>
+
+  {% if task.output_rel_path %}
+  <div class="video-panel">
+    <video controls src="{{ url_for('files', relative_path=task.output_rel_path) }}"></video>
+    <div class="artifact-links">
+      <a class="btn btn-secondary" href="{{ url_for('files', relative_path=task.output_rel_path) }}" target="_blank">打开视频文件</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="detail-grid">
+    <section>
+      <h3>任务元数据</h3>
+      <pre>{{ task.record | prettyjson }}</pre>
+    </section>
+    <section>
+      <h3>服务端结果</h3>
+      <pre id="task-info-json">{{ task.task_info | prettyjson }}</pre>
+    </section>
+  </div>
+</div>
+
+<div class="card">
+  <h2>产物文件</h2>
+  <div class="artifact-grid">
+    {% for artifact in task.artifacts %}
+    <div class="artifact-item">
+      <div class="artifact-title">{{ artifact.name }}</div>
+      <div class="muted">{{ artifact.size }} bytes</div>
+      <a href="{{ url_for('files', relative_path=artifact.rel_path) }}" target="_blank">打开</a>
+      {% if artifact.is_image %}
+      <img src="{{ url_for('files', relative_path=artifact.rel_path) }}" alt="{{ artifact.name }}">
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="muted">暂无本地产物</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>归档 JSON</h2>
+  <div class="detail-grid">
+    {% for name, payload in task.data_files.items() %}
+    <section>
+      <h3>{{ name }}</h3>
+      <pre>{{ payload | prettyjson }}</pre>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if task.auto_refresh %}
+<script>
+  window.SEEDANCE_TASK_ID = "{{ task.record.task_id }}";
+</script>
+{% endif %}
+{% endblock %}
